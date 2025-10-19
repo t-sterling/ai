@@ -9,7 +9,7 @@ loguru==0.7.2               # Lightweight structured logging
 # === LLM access and orchestration ===
 openai==1.55.3              # Official OpenAI SDK (chat + embeddings)
 httpx==0.27.2               # Compatible HTTP client required by OpenAI SDK
-# tiktoken==0.7.0            # (Optional) Token counting library – skip for now on Windows
+tiktoken==0.7.0            # (Optional) Token counting library – skip for now on Windows
 
 # === RAG (Retrieval-Augmented Generation) stack ===
 langchain==0.3.3            # Framework for chaining LLM calls and retrieval logic

@@ -1,0 +1,1 @@
+ uvicorn --app-dir src ai_starter.main:app --reload
