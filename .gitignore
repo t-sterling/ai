@@ -1,0 +1,57 @@
+# --- Python cache / build ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.installed.cfg
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Logs and data ---
+*.log
+logs/
+*.sqlite
+*.db
+.DS_Store
+
+# --- Environment files ---
+.env
+.env.*
+!env.example  # allow a template env file if you want one tracked
+
+# --- IDEs ---
+# PyCharm
+.idea/
+# VSCode (optional)
+.vscode/
+
+# --- Test / coverage artifacts ---
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+pytest_cache/
+
+# --- Jupyter notebooks ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- Mypy / lint / static analysis ---
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+
+# --- Temporary and OS files ---
+Thumbs.db
+Desktop.ini
