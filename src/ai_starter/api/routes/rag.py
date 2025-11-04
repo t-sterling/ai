@@ -1,18 +1,23 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
+
+from ..deps import get_indexer, get_rag_service
 
 router = APIRouter()
 
 
 class AskRequest(BaseModel):
     query: str
+    k: int = 4
 
 
-@router.post("/", summary="Placeholder RAG endpoint")
-def ask(request: AskRequest):
-    """Stub RAG endpoint — to be implemented later."""
-    # TODO: integrate Chroma or vector store
-    return {
-        "query": request.query,
-        "answer": "This is a placeholder RAG response. RAG logic will go here.",
-    }
+@router.post("/index", summary="Index sample documents")
+def index():
+    count = get_indexer().index_folder("src/ai_starter/data/samples")
+    return {"indexed_chunks": count}
+
+
+@router.post("/", summary="Ask a question with RAG")
+def ask(req: AskRequest, svc=Depends(get_rag_service)):
+    answer = svc.answer(req.query, k=req.k)
+    return {"answer": answer}
